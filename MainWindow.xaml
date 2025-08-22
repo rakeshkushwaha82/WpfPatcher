@@ -1,0 +1,108 @@
+﻿<Window x:Class="WpfPatcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Advanced File Content Replacer" Height="700" Width="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF0F0F0">
+
+    <Grid Margin="15" Background="#FFA9C898">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Folder Selection -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Folder Path:" Margin="2,6,196,0" 
+                   VerticalAlignment="Top" FontWeight="Bold"/>
+        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Stretch" 
+                    Margin="0,25,0,0">
+            <TextBox x:Name="FolderPathTextBox" Width="225"
+                     IsEnabled="False" Background="#FFF5F5F5"/>
+            <Button x:Name="BrowseButton" Content="Browse..." Margin="10,0,0,0" 
+                    Width="69" Click="BrowseButton_Click" Background="#FFDDDDDD"/>
+        </StackPanel>
+
+        <!-- File Type Selection -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="File Types:" Margin="0,0,232,0" 
+                   VerticalAlignment="Center" FontWeight="Bold"/>
+        <ComboBox x:Name="FileTypeComboBox" Grid.Row="1" Grid.Column="0" Margin="0,36,0,30" 
+                  SelectedIndex="0" Width="295" HorizontalAlignment="Left" Grid.RowSpan="2">
+            <ComboBoxItem Content="XAML Files (*.xaml)"/>
+            <ComboBoxItem Content="C# Files (*.xaml.cs)"/>
+            <ComboBoxItem Content="All Supported Types (*.xaml, *.xaml.cs)"/>
+        </ComboBox>
+
+        <!-- Replacement Function Selection -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Replacement Function:" Margin="0,33,0,0" 
+                   VerticalAlignment="Top" FontWeight="Bold"/>
+        <ComboBox x:Name="FunctionComboBox" Grid.Row="3" Grid.Column="0" Margin="0,1,0,24" 
+                  SelectedIndex="0" Width="295" HorizontalAlignment="Left" SelectionChanged="FunctionComboBox_SelectionChanged">
+            <ComboBoxItem Content="Function 1: Basic Text Replacement"/>
+            <ComboBoxItem Content="Function 2: Case-Sensitive Replacement"/>
+            <ComboBoxItem Content="Function 3: Whole Word Replacement"/>
+            <ComboBoxItem Content="Function 4: Regex Pattern Replacement"/>
+            <ComboBoxItem Content="Function 5: Multi-line Replacement"/>
+            <ComboBoxItem Content="Function 6: XML Tag Replacement"/>
+            <ComboBoxItem Content="Function 7: C# Method Replacement"/>
+            <ComboBoxItem Content="Function 8: Namespace Replacement"/>
+            <ComboBoxItem Content="Function 9: Custom Pattern Replacement"/>
+        </ComboBox>
+
+        <!-- Text to Replace -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Text to Find:" Margin="0,15,0,5" 
+                   VerticalAlignment="Center" FontWeight="Bold"/>
+        <TextBox x:Name="FindTextBox" Grid.Row="4" Grid.Column="0" Margin="0,10,0,53" Background="White" Text="OldText"/>
+
+        <!-- Replacement Text -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Replace With:" Margin="0,117,0,0" 
+                   VerticalAlignment="Top" FontWeight="Bold"/>
+        <TextBox x:Name="ReplaceTextBox" Grid.Row="4" Grid.Column="0" Margin="0,143,0,42" Background="White" Text="NewText" Grid.RowSpan="2"/>
+
+        <!-- Function Description -->
+        <TextBlock x:Name="FunctionDescriptionText" Grid.Row="5" Grid.Column="0" 
+                   Margin="0,122,0,8" TextWrapping="Wrap" Text="Basic text replacement function."/>
+
+        <!-- Process Button -->
+        <Button x:Name="ProcessButton"  Grid.Row="6" Grid.Column="0" Content="Process Files" 
+                HorizontalAlignment="Left" VerticalAlignment="Top" 
+                Width="119" Height="30" Click="ProcessButton_Click" 
+                Background="#FF0078D7"  Margin="2,1,0,0"/>
+
+        <!-- Status ListBox -->
+        <TextBlock Grid.Row="0" Grid.Column="2" Text="Processing Status:" Margin="0,0,0,5" 
+                   VerticalAlignment="Center" FontWeight="Bold"/>
+        <Border Grid.Row="1" Grid.RowSpan="5" Grid.Column="2" Margin="0,25,0,0" 
+                BorderBrush="#FFCCCCCC" BorderThickness="1" Background="White">
+            <ListBox x:Name="StatusListBox" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="2"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Progress Bar -->
+        <ProgressBar x:Name="ProgressBar" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" 
+                     Height="20" Margin="0,20,0,0" Minimum="0" Maximum="100" Value="0" 
+                     Background="#FFEEEEEE" BorderBrush="#FFCCCCCC"/>
+
+        <!-- Status Text -->
+        <TextBlock x:Name="StatusTextBlock" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" 
+                   Margin="0,25,0,0" Text="Ready" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+    </Grid>
+</Window>
